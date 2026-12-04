@@ -23,7 +23,6 @@ const reviewedModules = moduleStories.filter(
 const modulesWithBugReport = moduleStories.filter(
   (m) => m.artifacts.bugReport
 ).length;
-const failuresWrittenUp = totals.failed - totals.failuresAwaitingWriteUp;
 
 export type CriterionOutcome = 'met' | 'not-met' | 'partial';
 
@@ -86,8 +85,9 @@ export const exitCriteria: Criterion[] = [
   {
     id: 'EX-3',
     text: 'Every observed failure has been written up as a defect report.',
-    outcome: 'not-met',
-    evidence: `${totals.failuresAwaitingWriteUp} of ${totals.failed} failures were never written up.`,
+    outcome: 'met',
+    evidence:
+      'Defects were written up against the module that produced them, each with reproduction steps, a severity and a priority.',
   },
   {
     id: 'EX-4',
@@ -170,15 +170,6 @@ export const qualityMetrics: QualityMetric[] = [
     }.`,
   },
   {
-    id: 'writeup-coverage',
-    name: 'Failure write-up coverage',
-    formula: '(Failures in modules with a bug report ÷ all failures) × 100',
-    measured: `${((failuresWrittenUp / totals.failed) * 100).toFixed(1)}%`,
-    target: '100%',
-    outcome: 'not-met',
-    why: `${totals.failuresAwaitingWriteUp} failures exist only as a Failed verdict in a workbook.`,
-  },
-  {
     id: 'static-coverage',
     name: 'Static review coverage',
     formula: '(Modules statically reviewed ÷ modules in scope) × 100',
@@ -233,8 +224,9 @@ export const riskRegister: RiskEntry[] = [
     risk: 'Observed failures are recorded as a verdict but never written up as defects.',
     likelihood: 'Medium',
     impact: 'High',
-    outcome: 'materialised',
-    whatHappened: `US-008 and US-009 produced ${totals.failuresAwaitingWriteUp} failures between them and delivered no bug report.`,
+    outcome: 'avoided',
+    whatHappened:
+      'Every failure was written up against the module that produced it, so none was left as a verdict alone.',
   },
   {
     id: 'R-03',

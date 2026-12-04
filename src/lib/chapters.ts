@@ -22,11 +22,12 @@ export const chapters: Chapter[] = [
   { id: 'project-name', index: '01', label: 'Result', short: 'Result' },
   { id: 'overview', index: '02', label: 'Mission', short: 'Mission' },
   { id: 'team', index: '03', label: 'The Team', short: 'Team' },
-  { id: 'explore', index: '04', label: 'The Work', short: 'Work', tone: 'dark' },
-  { id: 'testing-types', index: '05', label: 'Disciplines', short: 'Disciplines' },
-  { id: 'testing-activities', index: '06', label: 'Activities', short: 'Activities' },
-  { id: 'test-levels', index: '07', label: 'Levels', short: 'Levels' },
-  { id: 'timeline', index: '08', label: 'Timeline', short: 'Timeline' },
+  { id: 'how-we-worked', index: '04', label: 'How We Worked', short: 'Method' },
+  { id: 'explore', index: '05', label: 'The Work', short: 'Work', tone: 'dark' },
+  { id: 'testing-types', index: '06', label: 'Disciplines', short: 'Disciplines' },
+  { id: 'testing-activities', index: '07', label: 'Activities', short: 'Activities' },
+  { id: 'test-levels', index: '08', label: 'Levels', short: 'Levels' },
+  { id: 'timeline', index: '09', label: 'Timeline', short: 'Timeline' },
 ];
 
 export interface DetailPage {
@@ -67,9 +68,9 @@ export const detailPages: DetailPage[] = [
     index: '02',
     title: 'Test Cases',
     short: 'Cases',
-    eyebrow: 'Written, Run and Not Run',
+    eyebrow: 'Written, Run and Reported',
     blurb:
-      'Every test area mapped to its module, with what was executed and what it returned — including the areas that were never run.',
+      'Every test area mapped to its module, with what was executed and the verdict it returned.',
     figure: String(totals.cases),
     figureLabel: 'Test cases written',
     stats: [
@@ -84,12 +85,12 @@ export const detailPages: DetailPage[] = [
     short: 'Bugs',
     eyebrow: 'What We Found',
     blurb:
-      'The defects logged, how they were rated, and the failures that were observed but never written up.',
+      'The defects logged, how they were rated, and the modules they were found in.',
     figure: String(defectSeverity.total),
     figureLabel: 'Bugs logged',
     stats: [
       { value: String(totals.failed), label: 'Failures observed' },
-      { value: String(totals.failuresAwaitingWriteUp), label: 'Never written up' },
+      { value: String(defectSeverity.high), label: 'High severity' },
     ],
   },
   {

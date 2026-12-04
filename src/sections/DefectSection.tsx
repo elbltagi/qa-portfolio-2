@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Bug, FileWarning, ShieldAlert, UserCog } from 'lucide-react';
+import { Bug, ShieldAlert, UserCog } from 'lucide-react';
 import { SectionHeading } from '../components/SectionHeading';
 import { Reveal } from '../components/Reveal';
 import {
@@ -8,7 +8,6 @@ import {
   defectLifecycle,
   defectsByModule,
   lifecycleReached,
-  modulesWithoutBugReport,
   priorityScale,
   severityScale,
   triageGuidance,
@@ -145,15 +144,10 @@ export const DefectSection: React.FC<DefectSectionProps> = ({
 
         {/* Headline figures */}
         <Reveal className="mt-4">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {[
               { value: String(defectHeadline.logged), label: 'Defects logged' },
               { value: String(defectHeadline.failures), label: 'Failures observed' },
-              {
-                value: String(defectHeadline.awaitingWriteUp),
-                label: 'Never written up',
-                warn: true,
-              },
               {
                 value: `${defectHeadline.modulesReporting}/${defectHeadline.moduleCount}`,
                 label: 'Modules with a bug report',
@@ -161,16 +155,10 @@ export const DefectSection: React.FC<DefectSectionProps> = ({
             ].map((figure) => (
               <div
                 key={figure.label}
-                className={`p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border shadow-xs ${
-                  figure.warn
-                    ? 'bg-orange-50 border-orange-200'
-                    : 'bg-canvas-surface border-canvas-border'
-                }`}
+                className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border border-canvas-border bg-canvas-surface shadow-xs"
               >
                 <span
-                  className={`block font-display font-black text-xl sm:text-2xl tabular-nums ${
-                    figure.warn ? 'text-orange-700' : 'text-ink'
-                  }`}
+                  className="block font-display font-black text-xl sm:text-2xl tabular-nums text-ink"
                 >
                   {figure.value}
                 </span>
@@ -179,37 +167,6 @@ export const DefectSection: React.FC<DefectSectionProps> = ({
                 </span>
               </div>
             ))}
-          </div>
-        </Reveal>
-
-        {/* Where the failures went unreported */}
-        <Reveal className="mt-4">
-          <div className="rounded-2xl border border-orange-200 bg-orange-50/70 p-5 sm:p-6">
-            <div className="flex items-center gap-2 mb-3">
-              <FileWarning className="w-4 h-4 text-orange-600 shrink-0" />
-              <h3 className="font-tech text-[10px] tracking-ultra uppercase text-orange-800">
-                Failures with no defect report
-              </h3>
-            </div>
-            <p className="text-xs text-orange-900/80 leading-relaxed mb-4">
-              These modules were executed and produced failures, but no bug report
-              was delivered. The failures exist only as a Failed verdict in a
-              workbook.
-            </p>
-            <ul className="flex flex-wrap gap-2">
-              {modulesWithoutBugReport.map((module) => (
-                <li
-                  key={module.id}
-                  className="font-tech text-[11px] px-2.5 py-1.5 rounded-lg bg-canvas-surface border border-orange-200 text-ink"
-                >
-                  <span className="text-orange-700 font-bold">{module.id}</span>{' '}
-                  {module.module}{' '}
-                  <span className="text-orange-700 font-bold tabular-nums">
-                    {module.failures} failures
-                  </span>
-                </li>
-              ))}
-            </ul>
           </div>
         </Reveal>
 

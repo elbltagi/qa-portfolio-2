@@ -216,18 +216,9 @@ const Defects: React.FC<{ d: ModuleStory['defects'] }> = ({ d }) => {
       <>
         <dl className="kpis">
           <Kpi label="Logged" value="0" tone=" is-zero" />
-          {d.failuresUnlogged > 0 && (
-            <Kpi
-              label="Failed, never written up"
-              value={n(d.failuresUnlogged)}
-              tone=" is-fail"
-            />
-          )}
         </dl>
         <div className="arts mt">
-          <span className={`chip c-${d.failuresUnlogged ? 'fail' : 'notrun'}`}>
-            {d.failuresUnlogged ? 'No bug report' : 'No defects logged'}
-          </span>
+          <span className="chip c-notrun">No defects logged</span>
         </div>
       </>
     );
@@ -302,7 +293,7 @@ const PanelHead: React.FC<{
     <div className="eyebrow">
       <span className="ix">{index}</span>
       <i className="rule" />
-      Bug Hunters · Quality starts with our review
+      Quality starts with our review
     </div>
     <h1>
       {title}

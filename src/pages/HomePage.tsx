@@ -2,6 +2,7 @@ import React from 'react';
 import { HeroSection } from '../sections/HeroSection';
 import { OverviewSection } from '../sections/OverviewSection';
 import { TeamSection } from '../sections/TeamSection';
+import { HowWeWorkedSection } from '../sections/HowWeWorkedSection';
 import { ExploreSection } from '../sections/ExploreSection';
 import { TestingTypesSection } from '../sections/TestingTypesSection';
 import { TestingActivitiesSection } from '../sections/TestingActivitiesSection';
@@ -21,7 +22,7 @@ interface HomePageProps {
 export const HomePage: React.FC<HomePageProps> = ({ data }) => (
   <main>
     {/* 01. Opening statement */}
-    <HeroSection meta={data.projectMeta} stories={data.moduleStories} />
+    <HeroSection meta={data.projectMeta} />
 
     {/* 02. Mission & target application */}
     <OverviewSection
@@ -33,19 +34,22 @@ export const HomePage: React.FC<HomePageProps> = ({ data }) => (
     {/* 03. The team behind the work */}
     <TeamSection team={data.teamIntroduction} />
 
-    {/* 04. Index of the detailed artefacts */}
-    <ExploreSection stories={data.moduleStories} />
+    {/* 04. How the team worked */}
+    <HowWeWorkedSection />
 
-    {/* 05. Testing types strategy */}
+    {/* 05. Index of the detailed artefacts */}
+    <ExploreSection />
+
+    {/* 06. Testing types strategy */}
     <TestingTypesSection types={data.testingTypes} />
 
-    {/* 06. Hands-on QA workflow */}
+    {/* 07. Hands-on QA workflow */}
     <TestingActivitiesSection activitiesData={data.testingActivitiesData} />
 
-    {/* 07. Hierarchy of verification */}
+    {/* 08. Hierarchy of verification */}
     <TestLevelsSection levels={data.testLevelsData} />
 
-    {/* 08. Nine-week roadmap */}
+    {/* 09. Nine-week roadmap */}
     <TimelineSection phases={data.testingPhases} />
   </main>
 );

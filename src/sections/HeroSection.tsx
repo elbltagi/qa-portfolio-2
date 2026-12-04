@@ -3,16 +3,13 @@ import { ArrowDownRight, Compass, Calendar, ShieldCheck, Sparkles } from 'lucide
 import { useGSAP } from '@gsap/react';
 import { gsap } from '../lib/gsap';
 import { onBooted } from '../lib/boot';
-import type { ProjectMeta, ModuleStory } from '../types';
-import { totals } from '../data/toolshop';
+import type { ProjectMeta } from '../types';
 
 interface HeroSectionProps {
   meta: ProjectMeta;
-  /** The ten delivered modules, used for the figures strip. */
-  stories: ModuleStory[];
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ meta, stories }) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({ meta }) => {
   const containerRef = useRef<HTMLElement>(null);
   const headlineLine1Ref = useRef<HTMLDivElement>(null);
   const headlineLine2Ref = useRef<HTMLDivElement>(null);
@@ -22,7 +19,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ meta, stories }) => {
   const descRef = useRef<HTMLParagraphElement>(null);
   const ctaGroupRef = useRef<HTMLDivElement>(null);
   const footerNoticeRef = useRef<HTMLDivElement>(null);
-  const figuresRef = useRef<HTMLDivElement>(null);
   const primaryBtnRef = useRef<HTMLAnchorElement>(null);
 
   const curiosityWord = "CURIOSITY.";
@@ -94,12 +90,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ meta, stories }) => {
           "-=0.4"
         )
         .fromTo(
-          figuresRef.current ? figuresRef.current.children : [],
-          { opacity: 0, y: 12 },
-          { opacity: 1, y: 0, duration: 0.45, stagger: 0.06 },
-          "-=0.35"
-        )
-        .fromTo(
           footerNoticeRef.current,
           { opacity: 0 },
           { opacity: 1, duration: 0.5 },
@@ -120,8 +110,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ meta, stories }) => {
             curiosityCharsRef.current,
             descRef.current,
             ctaGroupRef.current,
-            figuresRef.current,
-            ...(figuresRef.current ? Array.from(figuresRef.current.children) : []),
             footerNoticeRef.current,
           ],
           { opacity: 1, yPercent: 0, y: 0, scale: 1, rotate: 0 }
@@ -254,8 +242,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ meta, stories }) => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-end">
             <div className="lg:col-span-7">
               <p ref={descRef} className="text-sm sm:text-base md:text-base lg:text-lg text-ink-muted font-light leading-relaxed max-w-2xl">
-                The {meta.team} wrote {totals.cases} test cases across {stories.length} modules of{' '}
-                <strong className="font-semibold text-ink">{meta.name}</strong>, executed {totals.executed} of them, and logged {totals.defectsLogged} defects. This is what we found.
+                The {meta.team} wrote and executed a full test suite across every module of{' '}
+                <strong className="font-semibold text-ink">{meta.name}</strong>, and wrote up the defects it surfaced. This is what we found.
               </p>
             </div>
 
@@ -284,33 +272,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ meta, stories }) => {
               </a>
             </div>
           </div>
-        </div>
-
-        {/* Scope at a glance */}
-        <div
-          ref={figuresRef}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-3 py-4 sm:py-5 border-t border-canvas-border"
-        >
-          {[
-            { value: String(totals.cases), label: 'Test cases written' },
-            { value: String(totals.executed), label: 'Executed' },
-            { value: `${totals.passRate}%`, label: 'Pass rate of executed' },
-            { value: String(totals.defectsLogged), label: 'Defects logged' },
-          ].map((figure) => (
-            // Stacked on phones: side by side, the label gets a half-column
-            // and "Pass rate of executed" breaks across three lines.
-            <div
-              key={figure.label}
-              className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-2"
-            >
-              <span className="font-display font-black text-xl sm:text-2xl text-ink tabular-nums">
-                {figure.value}
-              </span>
-              <span className="font-tech text-[10px] sm:text-[11px] uppercase tracking-wider text-ink-subtle leading-tight">
-                {figure.label}
-              </span>
-            </div>
-          ))}
         </div>
 
         {/* Bottom Planning Notice */}

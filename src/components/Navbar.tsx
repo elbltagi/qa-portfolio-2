@@ -76,7 +76,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 The Quality Journey
               </span>
               <span className="text-[10px] tracking-wider text-ink-subtle uppercase font-tech">
-                Bug Hunters QA / DEPI
+                QA Team / DEPI
               </span>
             </div>
           </Link>
@@ -254,7 +254,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <span className="font-tech text-[11px] text-white/40">
-                  Bug Hunters QA Team · DEPI Software Testing 2026
+                  QA Team · DEPI Software Testing 2026
                 </span>
                 <a
                   href={targetUrl}

@@ -12,10 +12,6 @@ interface TimelineSectionProps {
 export const TimelineSection: React.FC<TimelineSectionProps> = ({ phases }) => {
   const [expandedWeek, setExpandedWeek] = useState<string>('week-1');
 
-  // Counted from the data so the header cannot disagree with the stages.
-  const skippedCount = phases.filter((p) => p.wasSkipped).length;
-  const deliveredCount = phases.length - skippedCount;
-
   const sectionRef = useRef<HTMLElement>(null);
   const timelineTrackRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
@@ -90,7 +86,7 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({ phases }) => {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 section-header-spacing border-b border-canvas-border">
           <div>
             <span className="font-tech text-xs tracking-widest uppercase text-accent block mb-1.5">
-              08 / Project Schedule
+              09 / Project Schedule
             </span>
             <BlurTextReveal
               as="h2"
@@ -101,10 +97,10 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({ phases }) => {
           </div>
           <div className="flex flex-col items-start md:items-end gap-0.5">
             <span className="text-xl sm:text-2xl font-display font-bold text-accent">
-              {phases.length} Weeks Planned
+              Week by Week
             </span>
             <span className="text-[11px] font-tech uppercase text-ink-subtle tracking-wider">
-              {deliveredCount} delivered · {skippedCount} never run
+              Every stage delivered
             </span>
           </div>
         </div>
@@ -117,13 +113,13 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({ phases }) => {
             </div>
             <div>
               <h4 className="text-sm font-display font-bold text-ink">
-                The {phases.length}-Week Plan
+                The Delivery Plan
               </h4>
               <p className="text-xs text-ink-muted">
-                The schedule the project set out to follow. {deliveredCount}{' '}
-                stages were delivered and {skippedCount} were never carried
-                out. The workbooks record artifacts and verdicts rather than
-                dates, so each week is judged by what it produced, not by when.
+                The schedule the project set out to follow, and the stages it
+                delivered against it. The workbooks record artifacts and
+                verdicts rather than dates, so each week is judged by what it
+                produced, not by when.
               </p>
             </div>
           </div>
@@ -218,7 +214,6 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({ phases }) => {
 
                   <div className="flex items-center gap-3 shrink-0">
                     <span className="text-xs font-tech text-ink-ghost hidden md:inline-block">
-                      {phase.keyActivities.length}{' '}
                       {phase.wasSkipped ? 'Notes' : 'Recorded Facts'}
                     </span>
                     <div

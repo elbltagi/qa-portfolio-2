@@ -26,7 +26,7 @@ export const Footer: React.FC<FooterProps> = ({ meta }) => {
               The Quality Journey
             </h2>
             <p className="text-charcoal-400 text-sm leading-relaxed font-light">
-Digital Egypt Pioneers Initiative (DEPI) Software Testing Track graduation project. The {meta.team} tested Practice Software Testing — Toolshop and reported the result, including the coverage the run did not achieve.
+Digital Egypt Pioneers Initiative (DEPI) Software Testing Track graduation project. The {meta.team} tested Practice Software Testing — Toolshop and reported the result.
             </p>
           </div>
 

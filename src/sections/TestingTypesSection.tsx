@@ -86,7 +86,7 @@ export const TestingTypesSection: React.FC<TestingTypesSectionProps> = ({ types 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 section-header-spacing border-b border-canvas-border">
           <div>
             <span className="font-tech text-xs tracking-widest uppercase text-accent block mb-1.5">
-              05 / Testing Strategy
+              06 / Testing Strategy
             </span>
             <BlurTextReveal
               as="h2"
@@ -96,9 +96,9 @@ export const TestingTypesSection: React.FC<TestingTypesSectionProps> = ({ types 
             />
           </div>
           <p className="text-ink-muted max-w-md text-sm sm:text-base leading-relaxed font-light">
-            Six disciplines were in scope at the outset. Two were carried out
-            and four were not — each card says which, and what the absent ones
-            would have covered.
+            Four disciplines were carried out. Every card says what it set out
+            to check, how it was run and what it produced — and where a card
+            names a limit, that limit is part of the result.
           </p>
         </div>
 

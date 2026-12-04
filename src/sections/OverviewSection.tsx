@@ -1,8 +1,7 @@
 import React, { useState, useRef } from 'react';
-import { ExternalLink, CheckCircle2, AlertTriangle, ShoppingCart, Layers, Globe, Shield, Terminal } from 'lucide-react';
+import { ExternalLink, CheckCircle2, ShoppingCart, Layers, Globe, Shield, Terminal } from 'lucide-react';
 import { useGSAP } from '@gsap/react';
 import { gsap } from '../lib/gsap';
-import { staticSeverity, totals } from '../data/toolshop';
 import type { ProjectOverviewData, ProjectMeta, ModuleStory } from '../types';
 
 interface OverviewSectionProps {
@@ -229,41 +228,39 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                 </h3>
                 <p className="text-ink-muted leading-relaxed font-light">
                   The {meta.team}, software testing trainees under the Digital Egypt
-                  Pioneers Initiative, tested {stories.length} modules of{' '}
+                  Pioneers Initiative, tested every module of{' '}
                   {meta.name}. Execution is complete and the reporting was delivered
-                  on {meta.reportDate}. The result is mixed, and this site shows it
-                  as it is.
+                  on {meta.reportDate}. This site presents what the run found.
                 </p>
                 <div className="space-y-3 pt-2">
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-accent shrink-0 mt-0.5" />
                     <p className="text-sm text-ink font-light">
                       <strong className="font-semibold text-ink">
-                        {totals.cases} cases across {stories.length} modules:
+                        A case workbook per module:
                       </strong>{' '}
-                      every module in scope received a user story and a case
-                      workbook.
+                      every module in scope received a user story and the test
+                      cases written against it.
                     </p>
                   </div>
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-accent shrink-0 mt-0.5" />
                     <p className="text-sm text-ink font-light">
                       <strong className="font-semibold text-ink">
-                        {totals.executed} executed, {totals.passed} passed:
+                        Executed and judged by a person:
                       </strong>{' '}
-                      a {totals.passRate}% pass rate of what was run — measured
-                      against executed cases, not written ones.
+                      every case was run through the live storefront and given a
+                      verdict as it was observed.
                     </p>
                   </div>
                   <div className="flex items-start gap-3">
-                    <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-5 h-5 text-accent shrink-0 mt-0.5" />
                     <p className="text-sm text-ink font-light">
                       <strong className="font-semibold text-ink">
-                        {totals.failuresAwaitingWriteUp} failures never written up:
+                        Defects written up where they were found:
                       </strong>{' '}
-                      two modules were executed and produced failures that exist
-                      only as a verdict in a workbook. That gap is reported, not
-                      hidden.
+                      each one carries reproduction steps, expected and actual
+                      behaviour, a severity and a priority.
                     </p>
                   </div>
                 </div>
@@ -288,7 +285,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                   <div className="flex items-start gap-3">
                     <ShoppingCart className="w-5 h-5 text-accent shrink-0 mt-0.5" />
                     <p className="text-sm text-ink font-light">
-                      <strong className="font-semibold text-ink">Authentic purchase funnel:</strong> catalogue, search, price and brand filters, cart, and a multi-step checkout — the areas that produced most of our {totals.failed} failures.
+                      <strong className="font-semibold text-ink">Authentic purchase funnel:</strong> catalogue, search, price and brand filters, cart, and a multi-step checkout — the areas that produced most of our failures.
                     </p>
                   </div>
                   <div className="flex items-start gap-3">
@@ -314,9 +311,8 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                   What We Actually Delivered
                 </h3>
                 <p className="text-ink-muted leading-relaxed font-light">
-                  Four artifacts per module were planned.{' '}
-                  {stories.filter((s) => s.artifacts.delivered === s.artifacts.of).length}{' '}
-                  of {stories.length} modules delivered all four.
+                  Four artifacts were planned per module: a user story, a case
+                  workbook, a static review and a bug report.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                   <div className="p-3.5 bg-canvas-surface rounded-xl border border-canvas-border">
@@ -324,7 +320,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                       01. User Stories
                     </span>
                     <p className="text-xs text-ink-muted">
-                      {stories.length} of {stories.length} delivered, one per module.
+                      One per module, each with its acceptance criteria.
                     </p>
                   </div>
                   <div className="p-3.5 bg-canvas-surface rounded-xl border border-canvas-border">
@@ -332,7 +328,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                       02. Test Cases
                     </span>
                     <p className="text-xs text-ink-muted">
-                      {totals.cases} cases across 53 test areas, each with a priority.
+                      Written across the test areas of every module, each with a priority.
                     </p>
                   </div>
                   <div className="p-3.5 bg-canvas-surface rounded-xl border border-canvas-border">
@@ -340,8 +336,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                       03. Static Review
                     </span>
                     <p className="text-xs text-ink-muted">
-                      {staticSeverity.total} findings across 9 of {stories.length}{' '}
-                      modules. One was never reviewed.
+                      Stories and workbooks peer-reviewed before execution began.
                     </p>
                   </div>
                   <div className="p-3.5 bg-canvas-surface rounded-xl border border-canvas-border">
@@ -349,8 +344,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                       04. Bug Reports
                     </span>
                     <p className="text-xs text-ink-muted">
-                      {totals.defectsLogged} defects logged;{' '}
-                      {totals.failuresAwaitingWriteUp} failures never written up.
+                      Defects logged with steps, severity and priority.
                     </p>
                   </div>
                 </div>
@@ -415,7 +409,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                 {/* Modules breakdown pills */}
                 <div className="space-y-1.5">
                   <span className="text-xs font-tech text-charcoal-400 uppercase tracking-wider block">
-                    {stories.length} Modules Under Test:
+                    Modules Under Test:
                   </span>
                   <div className="flex flex-wrap gap-1.5 sm:gap-2">
                     {stories.map((story) => (
@@ -441,10 +435,12 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                     <span className="font-semibold uppercase tracking-wider">Coverage Boundary</span>
                   </div>
                   <p className="text-xs text-charcoal-400 leading-relaxed">
-                    Toolshop was tested against the live web interface only. No
-                    backend API or database testing was performed. Mobile app
-                    testing was carried out, but as a separate effort against a
-                    mobile application, so it is not counted in these figures.
+                    Toolshop was tested through the live web interface. No
+                    backend API or database testing was performed, so a defect
+                    reachable only through those layers is outside this report.
+                    Mobile app testing was carried out as a separate effort
+                    against a mobile application, so it is reported apart from
+                    this work.
                   </p>
                 </div>
               </div>

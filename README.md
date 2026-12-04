@@ -1,7 +1,7 @@
 # The Quality Journey — Toolshop Test Report
 
 An interactive report on the testing of **Practice Software Testing — Toolshop**,
-carried out by the **Bug Hunters QA Team** under the Digital Egypt Pioneers
+carried out by the **QA Team** under the Digital Egypt Pioneers
 Initiative (DEPI), Software Testing track.
 
 ### Project context
@@ -9,7 +9,7 @@ Initiative (DEPI), Software Testing track.
 - **Programme**: Digital Egypt Pioneers Initiative (DEPI)
 - **Track**: Software Testing
 - **Application under test**: [Practice Software Testing — Toolshop](https://practicesoftwaretesting.com)
-- **Team**: Bug Hunters QA Team
+- **Team**: QA Team
 - **Stage**: Execution complete; reporting delivered
 - **Report date**: 11 November 2026
 

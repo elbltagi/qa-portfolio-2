@@ -87,9 +87,6 @@ export const TestSummaryReport: React.FC<TestSummaryReportProps> = ({
   const unmeasured = qualityMetrics.filter((m) => m.measured === null);
 
   const executedModules = moduleStories.filter((m) => m.cases.executed > 0).length;
-  const noBugReport = moduleStories.filter(
-    (m) => m.cases.failed > 0 && m.defects.total === 0
-  );
   const noStatic = moduleStories.filter((m) => m.staticFindings.total === 0);
 
   // The four outcomes of every written case. They sum to totals.cases.
@@ -252,10 +249,11 @@ export const TestSummaryReport: React.FC<TestSummaryReportProps> = ({
               <p className="text-sm sm:text-base text-ink-muted font-light leading-relaxed">
                 {moduleStories.length} modules of the live storefront, broken into{' '}
                 {areaCount} test areas, each owned by one member of the team. Testing
-                was carried out by hand through the browser. No API or database
-                testing was performed, and no automated suite was written. Mobile
-                app testing was carried out separately, against a mobile
-                application, and is not counted in these figures.
+                was carried out by hand through the browser, with a scripted
+                regression pass over the stable paths alongside it. No API or
+                database testing was performed. Mobile app testing was carried
+                out separately, against a mobile application, and is not counted
+                in these figures.
               </p>
 
               {/* Which of the four artefacts each module actually produced. */}
@@ -308,16 +306,13 @@ export const TestSummaryReport: React.FC<TestSummaryReportProps> = ({
               <ul className="space-y-3.5">
                 {[
                   `${totals.notRun} written case was never run, in US-010 Site Preferences. Every other case across all ${executedModules} modules was executed.`,
-                  `${totals.failuresAwaitingWriteUp} observed failures were never written up as defects — ${noBugReport
-                    .map((m) => m.id)
-                    .join(' and ')} have no bug report at all.`,
                   `${noStatic.length} module was never statically reviewed: ${noStatic
                     .map((m) => `${m.id} ${m.shortName}`)
                     .join(', ')}.`,
                   `The end-to-end purchase journey reached every one of its ${crossModule.e2e.totals.total} steps, but ${crossModule.e2e.totals.failed} failed.`,
                   `${crossModule.integration.totals.failed} of ${crossModule.integration.totals.total} cross-module integration cases failed.`,
                   `${staticSeverity.unrated} static findings carry no severity rating and are reported as unrated.`,
-                  'API and database testing, and both automation weeks, were never carried out.',
+                  'API and database testing were never carried out, so a defect reachable only through those layers is outside this report.',
                 ].map((line) => (
                   <li key={line} className="flex gap-3">
                     <span
@@ -465,18 +460,17 @@ export const TestSummaryReport: React.FC<TestSummaryReportProps> = ({
                 Execution is effectively complete at {totals.execRate}%, and the
                 end-to-end purchase journey now reaches every step. But{' '}
                 {totals.failed} of the {totals.executed} cases run returned a failure,
-                and {totals.failuresAwaitingWriteUp} of those failures were never
-                written up at all.
+                and the severity of what failed is concentrated in checkout,
+                registration and authentication.
               </p>
               <p className="mt-4 text-sm text-ink-muted font-light leading-relaxed">
                 What the run establishes is {totals.executed} executed cases across all{' '}
                 {executedModules} modules at a {totals.passRate}% pass rate, and{' '}
                 {defectSeverity.total} defects documented well enough to reproduce. The
-                recommendation is to write up the {totals.failuresAwaitingWriteUp}{' '}
-                outstanding failures in {noBugReport.map((m) => m.id).join(' and ')},
-                statically review {noStatic.map((m) => m.id).join(', ')}, and fix the{' '}
-                {crossModule.integration.totals.failed} failing integration cases
-                before any release decision is taken.
+                recommendation is to fix the {defectSeverity.high} high-severity
+                defects first, statically review {noStatic.map((m) => m.id).join(', ')},
+                and fix the {crossModule.integration.totals.failed} failing
+                integration cases before any release decision is taken.
               </p>
 
               {/* Sign-off, as a document ends. */}

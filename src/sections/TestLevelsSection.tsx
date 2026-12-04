@@ -91,7 +91,7 @@ export const TestLevelsSection: React.FC<TestLevelsSectionProps> = ({ levels }) 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 section-header-spacing border-b border-canvas-border">
           <div>
             <span className="font-tech text-xs tracking-widest uppercase text-accent block mb-1.5">
-              07 / Hierarchy of Verification
+              08 / Hierarchy of Verification
             </span>
             <BlurTextReveal
               as="h2"

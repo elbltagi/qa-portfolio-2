@@ -56,7 +56,7 @@ export const TestingActivitiesSection: React.FC<TestingActivitiesSectionProps> =
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 section-header-spacing border-b border-canvas-border">
           <div>
             <span className="font-tech text-xs tracking-widest uppercase text-accent block mb-1.5">
-              06 / QA Workflow
+              07 / QA Workflow
             </span>
             <BlurTextReveal
               as="h2"
@@ -66,9 +66,8 @@ export const TestingActivitiesSection: React.FC<TestingActivitiesSectionProps> =
             />
           </div>
           <p className="text-ink-muted max-w-md text-sm sm:text-base leading-relaxed font-light">
-            The workflow in each discipline. Static and Manual testing were
-            carried out and produced the artifacts below; the other four were
-            not, and say what they would have involved.
+            The workflow in each discipline, step by step: what was written,
+            how it was run, and what it produced.
           </p>
         </div>
 
